@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, Suspense } from 'react';
+import React, { useState, Suspense, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -9,23 +9,34 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription }
 import { Rocket } from 'lucide-react';
 import Link from 'next/link';
 
-const CheckoutProcessing = () => (
-  <div className="flex flex-col items-center justify-center text-center p-8">
-    <div className="relative w-48 h-48">
-      <div className="absolute inset-0 border-4 border-accent/20 rounded-full"></div>
-      <div className="absolute inset-2 border-4 border-accent/30 rounded-full animate-spin-slow"></div>
-      <div className="absolute inset-4 border-4 border-primary/40 rounded-full animate-ping"></div>
-      <Rocket className="w-16 h-16 text-primary absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-pulse" />
+const CheckoutProcessing = () => {
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      window.open('https://paypal.me/beefstick420', '_blank', 'noopener,noreferrer');
+    }, 2000); // Wait 2 seconds before opening PayPal
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <div className="flex flex-col items-center justify-center text-center p-8">
+      <div className="relative w-48 h-48">
+        <div className="absolute inset-0 border-4 border-accent/20 rounded-full"></div>
+        <div className="absolute inset-2 border-4 border-accent/30 rounded-full animate-spin-slow"></div>
+        <div className="absolute inset-4 border-4 border-primary/40 rounded-full animate-ping"></div>
+        <Rocket className="w-16 h-16 text-primary absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-pulse" />
+      </div>
+      <h2 className="text-2xl font-bold mt-8">Redirecting to PayPal for Secure Payment...</h2>
+      <p className="text-muted-foreground mt-2">Your payment window is opening. If it doesn't appear, please click the button below to complete your purchase.</p>
+        <Button asChild className="mt-4">
+          <a href="https://paypal.me/beefstick420" target="_blank" rel="noopener noreferrer">
+            Continue to PayPal
+          </a>
+        </Button>
     </div>
-    <h2 className="text-2xl font-bold mt-8">Redirecting to PayPal...</h2>
-    <p className="text-muted-foreground mt-2">You will be redirected to PayPal to complete your purchase. If you are not redirected, please click the button below.</p>
-      <Button asChild className="mt-4">
-        <a href="https://paypal.me/beefstick420" target="_blank" rel="noopener noreferrer">
-          Pay with PayPal
-        </a>
-      </Button>
-  </div>
-);
+  );
+};
 
 const CheckoutForm = () => {
   const searchParams = useSearchParams();
@@ -37,7 +48,6 @@ const CheckoutForm = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitted(true);
-    window.open('https://paypal.me/beefstick420', '_blank');
   };
   
   if (isSubmitted) {
