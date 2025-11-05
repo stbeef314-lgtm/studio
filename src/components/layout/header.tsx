@@ -1,15 +1,20 @@
+'use client';
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
-import { Menu } from 'lucide-react';
+import { Menu, ShoppingCart } from 'lucide-react';
+import { useCart } from '@/context/cart-context';
 
 const navLinks = [
   { href: '/#features', label: 'Features' },
   { href: '/#pricing', label: 'Pricing' },
-  { href: '/checkout', label: 'Checkout' },
 ];
 
 const Header = () => {
+  const { cart } = useCart();
+  const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/10 bg-background/80 backdrop-blur-lg">
       <div className="container flex h-16 max-w-screen-2xl items-center">
@@ -27,6 +32,17 @@ const Header = () => {
                 <Link href={link.href}>{link.label}</Link>
               </Button>
             ))}
+            <Button variant="ghost" asChild>
+                <Link href="/checkout" className="relative">
+                  <ShoppingCart className="h-5 w-5" />
+                  {itemCount > 0 && (
+                    <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                      {itemCount}
+                    </span>
+                  )}
+                  <span className="sr-only">Cart</span>
+                </Link>
+            </Button>
             <Button asChild>
               <Link href="/#pricing">Get Started</Link>
             </Button>
@@ -48,6 +64,12 @@ const Header = () => {
                       </Link>
                     </SheetClose>
                   ))}
+                  <SheetClose asChild>
+                     <Link href="/checkout" className="text-lg font-medium text-foreground hover:text-primary flex items-center gap-2">
+                        Cart 
+                        {itemCount > 0 && <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">{itemCount}</span>}
+                      </Link>
+                  </SheetClose>
                    <SheetClose asChild>
                     <Button asChild className="mt-4">
                       <Link href="/#pricing">Get Started</Link>

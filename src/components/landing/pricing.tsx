@@ -1,8 +1,11 @@
+'use client';
+
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Check } from "lucide-react";
+import { Check, ShoppingCart } from "lucide-react";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
+import { useCart } from "@/context/cart-context";
+import { useToast } from "@/hooks/use-toast";
 
 const tiers = [
   {
@@ -50,6 +53,22 @@ const tiers = [
 ];
 
 const Pricing = () => {
+  const { addToCart } = useCart();
+  const { toast } = useToast();
+
+  const handleAddToCart = (tier: typeof tiers[0]) => {
+    addToCart({ ...tier, quantity: 1 });
+    toast({
+      title: "Added to Cart",
+      description: `${tier.name} has been added to your cart.`,
+      action: (
+        <Button variant="ghost" size="sm" asChild>
+          <a href="/checkout">View Cart</a>
+        </Button>
+      )
+    });
+  };
+
   return (
     <section id="pricing" className="py-20 md:py-28">
       <div className="container">
@@ -98,11 +117,10 @@ const Pricing = () => {
                     className="w-full text-lg py-6" 
                     variant={tier.highlighted ? "default" : "outline"}
                     size="lg"
-                    asChild
+                    onClick={() => handleAddToCart(tier)}
                   >
-                    <Link href={`/checkout?plan=${encodeURIComponent(tier.name)}&price=${encodeURIComponent(tier.price)}`}>
-                      Choose Plan
-                    </Link>
+                    <ShoppingCart className="mr-2 h-5 w-5" />
+                    Add to Cart
                   </Button>
                 </CardFooter>
               </Card>
