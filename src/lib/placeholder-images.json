@@ -17,6 +17,12 @@
       "description": "Futuristic portrait of a developer",
       "imageUrl": "https://images.unsplash.com/photo-1545092961-6d9b6f46dcc4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmdXR1cmlzdGljJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYyMzM1MDA2fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "futuristic portrait"
+    },
+    {
+      "id": "hero-bg",
+      "description": "A beautiful image of a galaxy.",
+      "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzODQ2MTR8MHwxfHNlYXJjaHwxfHxyZWFsJTIwc3BhY2V8ZW58MHx8fHwxNjcwMzk0ODg2&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "galaxy space"
     }
   ]
 }
