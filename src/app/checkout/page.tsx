@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from '@/components/ui/card';
 import { Rocket } from 'lucide-react';
+import Link from 'next/link';
 
 const CheckoutProcessing = () => (
   <div className="flex flex-col items-center justify-center text-center p-8">
@@ -16,8 +17,13 @@ const CheckoutProcessing = () => (
       <div className="absolute inset-4 border-4 border-primary/40 rounded-full animate-ping"></div>
       <Rocket className="w-16 h-16 text-primary absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-pulse" />
     </div>
-    <h2 className="text-2xl font-bold mt-8">Processing Payment</h2>
-    <p className="text-muted-foreground mt-2">Please wait while we securely process your transaction. Do not refresh this page.</p>
+    <h2 className="text-2xl font-bold mt-8">Redirecting to PayPal...</h2>
+    <p className="text-muted-foreground mt-2">You will be redirected to PayPal to complete your purchase. If you are not redirected, please click the button below.</p>
+      <Button asChild className="mt-4">
+        <a href="https://paypal.me/beefstick420" target="_blank" rel="noopener noreferrer">
+          Pay with PayPal
+        </a>
+      </Button>
   </div>
 );
 
@@ -25,18 +31,13 @@ const CheckoutForm = () => {
   const searchParams = useSearchParams();
   const plan = searchParams.get('plan') || 'Stark Pro';
   const price = searchParams.get('price') || 'R1800';
-  const [isProcessing, setIsProcessing] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsProcessing(true);
-    // Simulate API call to PayPal
-    setTimeout(() => {
-      setIsProcessing(false);
-      setIsSubmitted(true);
-    }, 5000);
+    setIsSubmitted(true);
+    window.open('https://paypal.me/beefstick420', '_blank');
   };
   
   if (isSubmitted) {
@@ -73,8 +74,8 @@ const CheckoutForm = () => {
             </div>
           </CardContent>
           <CardFooter>
-            <Button type="submit" className="w-full text-lg py-6" size="lg" disabled={isProcessing}>
-              {isProcessing ? 'Processing...' : `Pay with PayPal`}
+            <Button type="submit" className="w-full text-lg py-6" size="lg">
+              Pay with PayPal
             </Button>
           </CardFooter>
         </form>
