@@ -99,6 +99,11 @@ export default {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-15px)' },
         },
+        'background-pan': {
+          '0%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+          '100%': { backgroundPosition: '0% 50%' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -107,6 +112,7 @@ export default {
         'spin-slow': 'spin 20s linear infinite',
         'spin-medium': 'spin 15s linear infinite reverse',
         'spin-fast': 'spin 10s linear infinite',
+        'background-pan': 'background-pan 15s ease-in-out infinite',
       },
     },
   },
