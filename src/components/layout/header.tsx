@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { Menu } from 'lucide-react';
 
 const navLinks = [
@@ -41,13 +41,17 @@ const Header = () => {
               <SheetContent side="right">
                 <div className="flex flex-col gap-4 pt-8">
                   {navLinks.map((link) => (
-                    <Link key={link.href} href={link.href} className="text-lg font-medium text-foreground hover:text-primary">
-                      {link.label}
-                    </Link>
+                    <SheetClose asChild key={link.href}>
+                      <Link href={link.href} className="text-lg font-medium text-foreground hover:text-primary">
+                        {link.label}
+                      </Link>
+                    </SheetClose>
                   ))}
-                   <Button asChild className="mt-4">
-                    <Link href="/#pricing">Get Started</Link>
-                  </Button>
+                   <SheetClose asChild>
+                    <Button asChild className="mt-4">
+                      <Link href="/#pricing">Get Started</Link>
+                    </Button>
+                  </SheetClose>
                 </div>
               </SheetContent>
             </Sheet>
