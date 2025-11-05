@@ -7,30 +7,30 @@ import Link from "next/link";
 const tiers = [
   {
     name: "Stark Core",
-    price: "R520",
+    price: "R250",
     priceSuffix: "/ month",
     features: ["100 daily requests", "Faster model", "Basic workflow builder", "Simple API actions", "Starter templates", "Email support"],
     highlighted: false,
   },
   {
     name: "Stark Pro",
-    price: "R1800",
+    price: "R900",
     priceSuffix: "/ month",
     features: ["Unlimited requests", "Advanced workflow automation", "Multi-step logic & conditionals", "API integrations", "Database actions", "Personal workspace"],
     highlighted: true,
   },
   {
     name: "Stark Creator Suite",
-    price: "R3600",
+    price: "R1800",
     priceSuffix: "/ month",
     features: ["Everything in Pro", "AI content generation", "Social media autopilot", "Image generation", "SEO workflow builder", "Brand kits & templates"],
     highlighted: false,
   },
   {
-    name: "Stark Enterprise",
-    price: "R7200",
-    priceSuffix: "/ month",
-    features: ["Everything in Creator", "Multi-user teams", "Full API access & database builder", "Advanced logic flows", "Real-time syncing", "Business-grade optimization"],
+    name: "Stark Website",
+    price: "R3600",
+    priceSuffix: " once-off",
+    features: ["Full website design", "AI-powered content", "Deployment & hosting setup", "Mobile responsive", "SEO optimized", "30-day support"],
     highlighted: false,
   },
   {
