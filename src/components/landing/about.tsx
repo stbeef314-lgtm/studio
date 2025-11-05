@@ -6,7 +6,7 @@ const About = () => {
           A Personal Digital Intelligence
         </h2>
         <p className="mt-6 text-lg text-muted-foreground">
-          Stark AI transcends automation. It's a cognitive partner designed to amplify your capabilities. It seamlessly automates complex workflows, builds and deploys applications, and manages content creation with unparalleled efficiency. Running on advanced logic, Stark AI operates behind the scenes, constantly learning and improving to anticipate your needs and unlock new levels of productivity for you and your team.
+          Stark AI transcends automation. It's a cognitive partner designed to amplify your capabilities. We are the first South African home-brewed, AI-powered creation company. Stark AI seamlessly automates complex workflows, builds and deploys applications, and manages content creation with unparalleled efficiency. Running on advanced logic, Stark AI operates behind the scenes, constantly learning and improving to anticipate your needs and unlock new levels of productivity for you and your team.
         </p>
       </div>
     </section>
