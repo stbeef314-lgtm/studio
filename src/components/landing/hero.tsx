@@ -2,7 +2,11 @@
 
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import Spline from '@splinetool/react-spline';
+import dynamic from 'next/dynamic';
+
+const Spline = dynamic(() => import('@splinetool/react-spline'), {
+  ssr: false,
+});
 
 const Hero = () => {
   return (
