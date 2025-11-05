@@ -7,14 +7,14 @@ import Link from "next/link";
 const tiers = [
   {
     name: "Stark Lite",
-    price: "R150",
+    price: "R180",
     priceSuffix: "/ month",
     features: ["50 daily requests", "Standard model", "Basic workflow actions", "Email support"],
     highlighted: false,
   },
   {
     name: "Stark Core",
-    price: "R300",
+    price: "R360",
     priceSuffix: "/ month",
     features: ["150 daily requests", "Faster model", "Simple workflow builder", "Simple API actions", "Starter templates"],
     highlighted: false,
