@@ -10,7 +10,6 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import wav from 'wav';
 
 const VoiceTextInteractionInputSchema = z.object({
   textInput: z.string().optional().describe('Text input from the user.'),
@@ -41,33 +40,6 @@ const voiceTextInteractionPrompt = ai.definePrompt({
 {% if audioDataUri %}Voice Input: {{media url=audioDataUri}}\n{% endif %}`,
 });
 
-async function toWav(
-  pcmData: Buffer,
-  channels = 1,
-  rate = 24000,
-  sampleWidth = 2
-): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const writer = new wav.Writer({
-      channels,
-      sampleRate: rate,
-      bitDepth: sampleWidth * 8,
-    });
-
-    let bufs = [] as any[];
-    writer.on('error', reject);
-    writer.on('data', function (d) {
-      bufs.push(d);
-    });
-    writer.on('end', function () {
-      resolve(Buffer.concat(bufs).toString('base64'));
-    });
-
-    writer.write(pcmData);
-    writer.end();
-  });
-}
-
 const voiceTextInteractionFlow = ai.defineFlow(
   {
     name: 'voiceTextInteractionFlow',
@@ -76,32 +48,6 @@ const voiceTextInteractionFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await voiceTextInteractionPrompt(input);
-
-    //If there is a text response, synthesize it to speech
-    if (output?.responseText) {
-      const {media} = await ai.generate({
-        model: 'googleai/gemini-2.5-flash-preview-tts',
-        config: {
-          responseModalities: ['AUDIO'],
-          speechConfig: {
-            voiceConfig: {
-              prebuiltVoiceConfig: {voiceName: 'Algenib'},
-            },
-          },
-        },
-        prompt: output.responseText,
-      });
-
-      if (media) {
-        const audioBuffer = Buffer.from(
-          media.url.substring(media.url.indexOf(',') + 1),
-          'base64'
-        );
-        output.responseAudio = 'data:audio/wav;base64,' + (await toWav(audioBuffer));
-      }
-    }
-
     return output!;
   }
 );
-

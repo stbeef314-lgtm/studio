@@ -9,7 +9,6 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { createAiWorkflow, CreateAiWorkflowInput } from '@/ai/flows/ai-created-workflows';
 import { generateContent, ContentStudioInput } from '@/ai/flows/content-studio-ai-generation';
-import { voiceTextInteraction, VoiceTextInteractionInput } from '@/ai/flows/voice-text-interaction';
 import { Loader2 } from 'lucide-react';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
@@ -23,11 +22,6 @@ export default function PlaygroundPage() {
   const [contentInput, setContentInput] = useState<ContentStudioInput>({ channel: '', topic: '', style: '', keywords: '' });
   const [contentOutput, setContentOutput] = useState<any>(null);
   const [contentLoading, setContentLoading] = useState(false);
-
-  const [interactionInput, setInteractionInput] = useState<VoiceTextInteractionInput>({ textInput: '' });
-  const [interactionOutput, setInteractionOutput] = useState<any>(null);
-  const [interactionLoading, setInteractionLoading] = useState(false);
-  const [audioPlayer, setAudioPlayer] = useState<HTMLAudioElement | null>(null);
 
   const handleCreateWorkflow = async () => {
     setWorkflowLoading(true);
@@ -54,29 +48,6 @@ export default function PlaygroundPage() {
       toast({ variant: 'destructive', title: 'Error', description: 'Failed to generate content.' });
     } finally {
       setContentLoading(false);
-    }
-  };
-
-  const handleInteraction = async () => {
-    setInteractionLoading(true);
-    setInteractionOutput(null);
-    if (audioPlayer) {
-      audioPlayer.pause();
-      setAudioPlayer(null);
-    }
-    try {
-      const result = await voiceTextInteraction(interactionInput);
-      setInteractionOutput(result);
-      if (result.responseAudio) {
-        const audio = new Audio(result.responseAudio);
-        setAudioPlayer(audio);
-        audio.play();
-      }
-    } catch (error) {
-      console.error(error);
-      toast({ variant: 'destructive', title: 'Error', description: 'Failed to process interaction.' });
-    } finally {
-      setInteractionLoading(false);
     }
   };
 
@@ -165,34 +136,6 @@ export default function PlaygroundPage() {
                       {contentOutput.strategySuggestions.map((s: string, i: number) => <li key={i}>{s}</li>)}
                     </ul>
                   </div>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-          
-          {/* Voice/Text Interaction */}
-          <Card className="bg-card/50">
-            <CardHeader>
-              <CardTitle>Voice & Text Interaction</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div>
-                <Label htmlFor="interaction-text">Text Input</Label>
-                <Input
-                  id="interaction-text"
-                  placeholder="Ask Stark AI anything..."
-                  value={interactionInput.textInput}
-                  onChange={(e) => setInteractionInput({ textInput: e.target.value })}
-                />
-              </div>
-              <Button onClick={handleInteraction} disabled={interactionLoading}>
-                {interactionLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Send
-              </Button>
-              {interactionOutput && (
-                <div className="mt-4 p-4 bg-muted rounded-lg">
-                  <h3 className="font-bold">Stark AI:</h3>
-                  <p className="text-sm text-muted-foreground">{interactionOutput.responseText}</p>
                 </div>
               )}
             </CardContent>
