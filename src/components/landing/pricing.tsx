@@ -27,7 +27,8 @@ const tiers = [
   },
   {
     name: "Stark Enterprise",
-    price: "Custom",
+    price: "R7200",
+    priceSuffix: "/ month",
     features: ["Everything in Creator", "Multi-user teams", "Full API access & database builder", "Advanced logic flows", "Real-time syncing", "Business-grade optimization"],
     highlighted: false,
   },
