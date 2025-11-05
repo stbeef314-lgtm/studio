@@ -97,7 +97,7 @@ export default {
         },
         'float': {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-15px)' },
+          '50%': { transform: 'translateY(-20px)' },
         },
         'background-pan': {
           '0%': { backgroundPosition: '0% 50%' },
