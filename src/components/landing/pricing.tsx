@@ -2,6 +2,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 const tiers = [
   {
@@ -50,7 +51,7 @@ const Pricing = () => {
             Scalable plans designed for everyone, from individuals to enterprise teams.
           </p>
         </div>
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
           {tiers.map((tier) => (
             <div 
               key={tier.name} 
@@ -89,8 +90,11 @@ const Pricing = () => {
                     className="w-full text-lg py-6" 
                     variant={tier.highlighted ? "default" : "outline"}
                     size="lg"
+                    asChild
                   >
-                    Choose Plan
+                    <Link href={`/checkout?plan=${encodeURIComponent(tier.name)}&price=${encodeURIComponent(tier.price)}`}>
+                      Choose Plan
+                    </Link>
                   </Button>
                 </CardFooter>
               </Card>
