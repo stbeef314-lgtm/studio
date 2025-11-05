@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "testimonial1",
+      "description": "Futuristic portrait of a CEO",
+      "imageUrl": "https://images.unsplash.com/photo-1596373911533-0568815ce3a9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxmdXR1cmlzdGljJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYyMzM1MDA2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "futuristic portrait"
+    },
+    {
+      "id": "testimonial2",
+      "description": "Futuristic portrait of a creator",
+      "imageUrl": "https://images.unsplash.com/photo-1711397130454-8a7f0d520256?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxmdXR1cmlzdGljJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYyMzM1MDA2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "futuristic portrait"
+    },
+    {
+      "id": "testimonial3",
+      "description": "Futuristic portrait of a developer",
+      "imageUrl": "https://images.unsplash.com/photo-1545092961-6d9b6f46dcc4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmdXR1cmlzdGljJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYyMzM1MDA2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "futuristic portrait"
+    }
+  ]
 }
