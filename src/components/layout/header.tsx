@@ -6,7 +6,6 @@ import { Menu } from 'lucide-react';
 const navLinks = [
   { href: '/#features', label: 'Features' },
   { href: '/#pricing', label: 'Pricing' },
-  { href: '/playground', label: 'Playground' },
 ];
 
 const Header = () => {

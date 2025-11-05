@@ -5,12 +5,6 @@ import { cn } from "@/lib/utils";
 
 const tiers = [
   {
-    name: "Stark Lite",
-    price: "Free",
-    features: ["Basic chat", "20 daily requests", "Starter automations", "Basic AI workflows", "No custom logic", "Community support"],
-    highlighted: false,
-  },
-  {
     name: "Stark Core",
     price: "R520",
     priceSuffix: "/ month",
