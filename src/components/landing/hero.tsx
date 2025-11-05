@@ -2,23 +2,20 @@
 
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const Hero = () => {
-  const heroBg = PlaceHolderImages.find(p => p.id === "hero-bg");
   return (
-    <section className="relative overflow-hidden py-24 md:py-32">
-      {heroBg && (
-        <Image
-          src={heroBg.imageUrl}
-          alt={heroBg.description}
-          fill
-          className="object-cover"
-          priority
-          data-ai-hint={heroBg.imageHint}
-        />
-      )}
+    <section className="relative overflow-hidden py-24 md:py-32 h-[60vh] flex items-center justify-center">
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="absolute z-0 w-auto min-w-full min-h-full max-w-none object-cover"
+      >
+        <source src="https://storage.googleapis.com/studio-hosting-assets/stark-ai-hero-video.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
       <div className="absolute inset-0 bg-black/50" />
       <div className="container relative z-10 text-center">
         <h1 className="text-4xl md:text-6xl font-black tracking-tighter bg-gradient-to-br from-white to-zinc-400 bg-clip-text text-transparent">
