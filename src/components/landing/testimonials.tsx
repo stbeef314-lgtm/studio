@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { Quote } from "lucide-react";
 
 const testimonials = [
   {
@@ -33,18 +34,19 @@ const Testimonials = () => {
             Hear from leaders and creators who have upgraded their intelligence.
           </p>
         </div>
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {testimonials.map((testimonial, index) => (
-            <Card key={index} className="bg-background/50 backdrop-blur-sm border-border/10">
-              <CardContent className="pt-6">
-                <p className="italic">"{testimonial.quote}"</p>
-                <div className="flex items-center mt-6">
+            <Card key={index} className="bg-background/50 backdrop-blur-md border border-white/10 flex flex-col h-full transition-all duration-300 hover:bg-background/70 hover:scale-105">
+              <CardContent className="pt-8 flex-grow flex flex-col">
+                <Quote className="w-10 h-10 text-accent/50 mb-4" />
+                <p className="italic text-muted-foreground text-lg flex-grow">"{testimonial.quote}"</p>
+                <div className="flex items-center mt-6 pt-6 border-t border-white/10">
                   <Avatar className="h-12 w-12 border-2 border-accent">
                     <AvatarImage src={testimonial.avatar} alt={testimonial.name} />
                     <AvatarFallback>{testimonial.name.charAt(0)}</AvatarFallback>
                   </Avatar>
                   <div className="ml-4">
-                    <p className="font-semibold">{testimonial.name}</p>
+                    <p className="font-semibold text-white">{testimonial.name}</p>
                     <p className="text-sm text-muted-foreground">{testimonial.title}</p>
                   </div>
                 </div>
