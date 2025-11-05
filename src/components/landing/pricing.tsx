@@ -58,7 +58,7 @@ const Pricing = () => {
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {tiers.map((tier) => (
             <div key={tier.name} className={cn("rounded-2xl", tier.highlighted && "p-1 bg-gradient-to-br from-primary to-accent")}>
-              <Card className={cn("h-full flex flex-col bg-card/95", tier.highlighted && "bg-background")}>
+              <Card className={cn("h-full flex flex-col bg-card/95 transition-colors hover:bg-black", tier.highlighted && "bg-background")}>
                 <CardHeader>
                   <CardTitle>{tier.name}</CardTitle>
                   <CardDescription>
