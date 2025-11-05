@@ -10,7 +10,7 @@ import { useToast } from "@/hooks/use-toast";
 const tiers = [
   {
     name: "Stark Lite",
-    price: "R180",
+    price: "R270",
     priceSuffix: "/ month",
     features: ["50 daily requests", "Standard model", "Basic workflow actions", "Email support"],
     highlighted: false,
