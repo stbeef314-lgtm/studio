@@ -51,27 +51,44 @@ const Pricing = () => {
         </div>
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {tiers.map((tier) => (
-            <div key={tier.name} className={cn("rounded-2xl", tier.highlighted && "p-1 bg-gradient-to-br from-primary to-accent")}>
-              <Card className={cn("h-full flex flex-col bg-card/95 transition-colors hover:bg-black", tier.highlighted && "bg-background")}>
-                <CardHeader>
-                  <CardTitle>{tier.name}</CardTitle>
-                  <CardDescription>
-                    <span className="text-3xl font-bold text-foreground">{tier.price}</span>
-                    {tier.priceSuffix && <span className="text-muted-foreground">{tier.priceSuffix}</span>}
+            <div 
+              key={tier.name} 
+              className={cn(
+                "rounded-2xl transition-all duration-300",
+                tier.highlighted ? "p-1 bg-gradient-to-br from-primary to-accent shadow-2xl" : "shadow-lg"
+              )}
+            >
+              <Card 
+                className={cn(
+                  "h-full flex flex-col bg-background/50 backdrop-blur-md border border-white/10 transition-all duration-300",
+                  tier.highlighted ? "bg-background/80" : "hover:bg-background/70 hover:scale-105"
+                )}
+              >
+                <CardHeader className="border-b border-white/10">
+                  <CardTitle className="text-2xl font-bold tracking-tight bg-gradient-to-br from-white to-zinc-400 bg-clip-text text-transparent">
+                    {tier.name}
+                  </CardTitle>
+                  <CardDescription className="pt-2">
+                    <span className="text-4xl font-black text-white">{tier.price}</span>
+                    {tier.priceSuffix && <span className="text-muted-foreground text-base font-normal">{tier.priceSuffix}</span>}
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="flex-grow">
-                  <ul className="space-y-3">
+                <CardContent className="flex-grow pt-6">
+                  <ul className="space-y-4">
                     {tier.features.map((feature) => (
-                      <li key={feature} className="flex items-center">
-                        <Check className="w-4 h-4 mr-2 text-accent" />
+                      <li key={feature} className="flex items-start">
+                        <Check className="w-5 h-5 mr-3 text-accent flex-shrink-0 mt-1" />
                         <span className="text-muted-foreground">{feature}</span>
                       </li>
                     ))}
                   </ul>
                 </CardContent>
-                <CardFooter>
-                  <Button className="w-full" variant={tier.highlighted ? "default" : "outline"}>
+                <CardFooter className="p-6 mt-auto">
+                  <Button 
+                    className="w-full text-lg py-6" 
+                    variant={tier.highlighted ? "default" : "outline"}
+                    size="lg"
+                  >
                     Choose Plan
                   </Button>
                 </CardFooter>
